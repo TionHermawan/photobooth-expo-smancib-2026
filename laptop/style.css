@@ -1,0 +1,136 @@
+/* --- Variabel Warna --- */
+:root {
+    --bg-dark: #050505;
+    --neon: #00f3ff;       /* Biru/Cyan Cyber */
+    --neon-sec: #bc13fe;   /* Ungu Cyber */
+    --glass: rgba(0, 243, 255, 0.1);
+}
+
+/* --- Setup Dasar --- */
+body {
+    background-color: var(--bg-dark);
+    color: #e0e0e0;
+    font-family: 'Roboto Mono', monospace;
+    margin: 0;
+    min-height: 100vh; /* Full tinggi layar */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden; /* Mencegah scroll samping */
+}
+
+/* Background Grid ala Matrix */
+.grid-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(var(--glass) 1px, transparent 1px), linear-gradient(90deg, var(--glass) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1; opacity: 0.4;
+}
+
+/* --- Header --- */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 98%; max-width: 1400px; /* Header melebar */
+    margin-top: 10px; padding: 10px;
+    border-bottom: 2px solid var(--neon);
+    background: rgba(0,0,0,0.5);
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2rem;
+    color: var(--neon); text-shadow: 0 0 15px var(--neon); margin: 0;
+}
+header p { margin: 5px 0 0 0; font-size: 1.1rem; }
+
+/* Animasi Logo */
+.floating-logo { height: 70px; animation: float 3s ease-in-out infinite; }
+.delay { animation-delay: 1.5s; }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+
+/* --- FRAME KAMERA JUMBO (PENTING!) --- */
+.cyber-border {
+    position: relative;
+    margin: 15px auto; /* Margin atas bawah diperkecil agar muat */
+    padding: 5px;
+    border: 4px solid var(--neon); /* Border lebih tebal */
+    box-shadow: 0 0 30px var(--glass);
+    background: #000;
+    
+    /* UKURAN JUMBO DISINI: */
+    width: 98%; /* Hampir full lebar layar */
+    max-width: 1600px; /* Batas maksimal sangat besar */
+}
+
+/* Container agar tetap 16:9 */
+.camera-frame {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* Aspek Rasio 16:9 (HD) */
+    overflow: hidden; background: #000;
+}
+
+video, canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Efek Cermin untuk Preview */
+}
+
+/* Efek Garis Scan */
+.scan-line {
+    position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+    background: var(--neon); opacity: 0.6;
+    animation: scan 4s linear infinite; pointer-events: none;
+}
+@keyframes scan { 0% {top:0;} 100% {top:100%;} }
+
+/* --- Kontrol Tombol --- */
+.controls {
+    width: 98%; max-width: 1600px; /* Mengikuti lebar frame */
+    text-align: center; margin-bottom: 20px;
+}
+
+/* Tombol Utama Besar */
+.main-btn {
+    width: 100%; padding: 25px; /* Padding besar */
+    background: var(--neon); border: none;
+    font-family: 'Orbitron'; font-weight: bold; font-size: 2rem; /* Font besar */
+    color: black; cursor: pointer;
+    clip-path: polygon(2% 0, 100% 0, 100% 80%, 98% 100%, 0 100%, 0 20%);
+    transition: 0.2s;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+.main-btn:active { transform: scale(0.99); background: white; }
+.main-btn:hover { box-shadow: 0 0 20px var(--neon); }
+
+/* Tombol Hasil */
+#result-options { display: flex; gap: 15px; margin-top: 15px; }
+.warning-btn, .success-btn {
+    flex: 1; padding: 20px; border: none; font-family: 'Orbitron';
+    cursor: pointer; font-size: 1.3rem; font-weight: bold;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.warning-btn { background: #1a1a1a; border: 2px solid red; color: red; }
+.success-btn { background: var(--neon-sec); color: white; border: 2px solid var(--neon-sec); }
+.success-btn:hover { box-shadow: 0 0 20px var(--neon-sec); }
+
+/* --- Helpers & Overlay --- */
+.hidden { display: none !important; }
+#countdown {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Orbitron'; font-size: 12rem; /* Angka hitung mundur RAKSASA */
+    color: var(--neon); z-index: 20; text-shadow: 0 0 50px var(--neon);
+}
+#flash {
+    position: absolute; top:0; left:0; width:100%; height:100%; background: white;
+    opacity:0; pointer-events:none; transition: opacity 0.2s; z-index: 25;
+}
+.flash-active { opacity: 1 !important; }
+
+/* Notifikasi */
+#notification {
+    position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+    background: rgba(0, 243, 255, 0.95); color: black; padding: 15px 40px;
+    font-family: 'Orbitron'; font-weight: bold; font-size: 1.2rem;
+    border: 3px solid white; border-radius: 5px; z-index: 1000;
+    box-shadow: 0 0 30px var(--neon);
+}

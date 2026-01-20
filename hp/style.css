@@ -1,0 +1,72 @@
+:root { --bg-dark: #050505; --neon: #00f3ff; --neon-sec: #bc13fe; --glass: rgba(0, 243, 255, 0.1); }
+body {
+    background-color: var(--bg-dark); color: #e0e0e0;
+    font-family: 'Roboto Mono', monospace; margin: 0;
+    /* Menggunakan 100vh agar pas di layar HP tanpa scroll berlebih */
+    height: 100vh; 
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden; /* Mencegah scroll */
+    touch-action: manipulation; /* Optimalisasi touch */
+}
+.grid-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(var(--glass) 1px, transparent 1px), linear-gradient(90deg, var(--glass) 1px, transparent 1px); background-size: 30px 30px; z-index: -1; opacity: 0.3; }
+
+.mobile-container {
+    display: flex; flex-direction: column; height: 100%; justify-content: space-between; padding-bottom: 20px; box-sizing: border-box;
+}
+
+/* Header Compact */
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; border-bottom: 1px solid var(--neon); background: rgba(0,0,0,0.6); }
+.title-wrap h1 { font-family: 'Orbitron'; font-weight: 900; font-size: 1.2rem; color: var(--neon); margin: 0; }
+.title-wrap p { font-size: 0.8rem; margin: 0; }
+.floating-logo { height: 40px; animation: float 3s ease-in-out infinite; }
+.delay { animation-delay: 1.5s; }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+
+/* FRAME KAMERA PORTRAIT FULL */
+.cyber-border-mobile {
+    flex-grow: 1; /* Mengisi sisa ruang tengah */
+    margin: 10px;
+    border: 3px solid var(--neon);
+    box-shadow: 0 0 15px var(--glass);
+    background: #000;
+    position: relative;
+    border-radius: 10px; overflow: hidden;
+}
+
+.camera-frame-mobile {
+    width: 100%; height: 100%; position: relative; background: #000;
+}
+
+/* Penting: Object-fit cover agar video memenuhi frame portrait */
+video, canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; 
+    transform: scaleX(-1); /* Mirror Selfie */
+}
+
+.scan-line-vertical { position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--neon); opacity: 0.5; animation: scanDown 3s linear infinite; pointer-events: none; }
+@keyframes scanDown { 0% {top:0;} 100% {top:100%;} }
+
+/* Controls Touch Friendly */
+.controls-mobile { padding: 0 15px; text-align: center; }
+.main-btn-mobile {
+    width: 100%; padding: 20px; background: var(--neon); border: none;
+    font-family: 'Orbitron'; font-weight: bold; font-size: 1.5rem; color: black; border-radius: 10px;
+    box-shadow: 0 0 15px var(--neon);
+}
+.main-btn-mobile:active { background: white; transform: scale(0.98); }
+
+#result-options { display: flex; gap: 10px; margin-top: 10px; }
+.warning-btn-mobile, .success-btn-mobile {
+    flex: 1; padding: 18px; border: none; font-family: 'Orbitron'; font-weight: bold; font-size: 1.1rem;
+    color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 10px;
+}
+.warning-btn-mobile { background: #222; border: 2px solid red; color: red; }
+.success-btn-mobile { background: var(--neon-sec); border: 2px solid var(--neon-sec); }
+
+/* Helpers */
+.hidden { display: none !important; }
+#countdown { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Orbitron'; font-size: 8rem; color: var(--neon); z-index: 20; text-shadow: 0 0 30px var(--neon); }
+#flash { position: absolute; top:0; left:0; width:100%; height:100%; background: white; opacity:0; pointer-events:none; transition: opacity 0.2s; z-index: 25; }
+.flash-active { opacity: 1 !important; }
+#notification { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0, 243, 255, 0.95); color: black; padding: 15px; font-family: 'Orbitron'; font-weight: bold; border: 2px solid white; border-radius: 10px; z-index: 1000; font-size: 0.9rem; width: 80%; text-align: center; box-shadow: 0 0 20px var(--neon); }

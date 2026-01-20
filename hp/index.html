@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Photobooth HP - STMIK IKMI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="mobile-container">
+        <header>
+            <div class="logo-wrap"><img src="assets/logo-smancib.png" class="floating-logo"></div>
+            <div class="title-wrap">
+                <h1>SYSTEM READY</h1>
+                <p>STMIK IKMI // EXPO 2026</p>
+            </div>
+            <div class="logo-wrap"><img src="assets/logo-ikmi.png" class="floating-logo delay"></div>
+        </header>
+
+        <main class="cyber-border-mobile">
+            <div class="camera-frame-mobile">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas-result" style="display:none;"></canvas>
+                <div id="countdown" class="hidden">3</div>
+                <div id="flash" class="hidden"></div>
+                <div class="scan-line-vertical"></div>
+            </div>
+        </main>
+
+        <div class="controls-mobile">
+            <button id="btn-capture" class="main-btn-mobile">AMBIL FOTO 📸</button>
+            <div id="result-options" class="hidden">
+                <button id="btn-retake" class="warning-btn-mobile">↺ ULANG</button>
+                <a id="btn-download" class="success-btn-mobile">SIMPAN 💾</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="hidden">FOTO TERSIMPAN DI GALERI 📂</div>
+    <script src="script.js"></script>
+</body>
+</html>

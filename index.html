@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Device - Photobooth IKMI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505; color: white; margin: 0; height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-family: 'Roboto Mono', monospace;
+            background-image: linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif; color: #00f3ff; text-align: center;
+            text-shadow: 0 0 20px #00f3ff; margin-bottom: 40px; font-size: 2.5rem;
+        }
+        .container { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+        .card {
+            background: #111; border: 2px solid #333; padding: 40px; border-radius: 15px;
+            text-align: center; width: 200px; transition: 0.3s; cursor: pointer; text-decoration: none; color: white;
+        }
+        .card:hover { border-color: #00f3ff; transform: translateY(-10px); box-shadow: 0 0 30px rgba(0, 243, 255, 0.3); }
+        .icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+        .btn {
+            display: block; margin-top: 15px; padding: 10px; background: #00f3ff; color: black; 
+            font-weight: bold; border-radius: 5px; font-family: 'Orbitron';
+        }
+        /* Responsif untuk HP */
+        @media (max-width: 600px) { h1 { font-size: 1.8rem; } .container { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <h1>SELECT INTERFACE</h1>
+    <div class="container">
+        <a href="laptop/index.html" class="card">
+            <span class="icon">💻</span>
+            <h2>VERSION 1.0</h2>
+            <p>Mode 1.0</p>
+            <span class="btn">BUKA HP</span>
+        </a>
+
+        <a href="hp/index.html" class="card">
+            <span class="icon">📱</span>
+            <h2>VERSION 2.0</h2>
+            <p>Mode 2.0</p>
+            <span class="btn">BUKA LAPTOP</span>
+        </a>
+    </div>
+</body>
+</html>
